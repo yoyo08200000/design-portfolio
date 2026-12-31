@@ -2245,6 +2245,48 @@ html[lang="en"] .skills-content .skills-grid .skill-pill:nth-child(n+7) {
 
 </style>
 <style>.contact-pills .contact-icon { vertical-align: -.14em; }</style>
+<style id="software-dock-orbit">
+
+@property --dock-orbit-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+.software-tile .software-icon { position: relative; }
+@media (hover: hover) and (pointer: fine) {
+  .software-icon::after {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    padding: 1.5px;
+    border-radius: inherit;
+    background: conic-gradient(from var(--dock-orbit-angle),
+      transparent 0deg 225deg, #654bdf15 245deg, #966dff 307deg,
+      #80c7ff 340deg, #ecf8ff 355deg, transparent 360deg);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .22s ease;
+  }
+  .software-tile:hover .software-icon::after {
+    opacity: 1;
+    animation: dock-orbit-clockwise 1.65s linear infinite;
+  }
+  .software-tile:hover .software-icon {
+    box-shadow: 0 6px 16px #02061199, 0 0 13px #738eff65;
+  }
+}
+@keyframes dock-orbit-clockwise {
+  to { --dock-orbit-angle: 360deg; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .software-tile:hover .software-icon::after { animation: none; transition: none; }
+}
+
+</style>
 </head>
 <body class="">
 <div id="cur"></div>
