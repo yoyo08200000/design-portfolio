@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-TW"><head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no">
 <title>游宜瑾 YU I CHIN — Design Portfolio</title>
 <style>
 * {
@@ -2253,8 +2253,7 @@ html[lang="en"] .skills-content .skills-grid .skill-pill:nth-child(n+7) {
   initial-value: 0deg;
 }
 .software-tile .software-icon { position: relative; }
-@media (hover: hover) and (pointer: fine) {
-  .software-icon::after {
+.software-icon::after {
     content: "";
     position: absolute;
     inset: -1px;
@@ -2271,6 +2270,7 @@ html[lang="en"] .skills-content .skills-grid .skill-pill:nth-child(n+7) {
     pointer-events: none;
     transition: opacity .22s ease;
   }
+@media (hover: hover) and (pointer: fine) {
   .software-tile:hover .software-icon::after {
     opacity: 1;
     animation: dock-orbit-clockwise 1.65s linear infinite;
@@ -2286,6 +2286,76 @@ html[lang="en"] .skills-content .skills-grid .skill-pill:nth-child(n+7) {
   .software-tile:hover .software-icon::after { animation: none; transition: none; }
 }
 
+</style>
+<style id="portfolio-mobile-layout">
+html, body { max-inline-size: 100%; overflow-x: clip; }
+html { touch-action: pan-y; }
+main > .ticker { --dock-overhang: 34px; overflow: hidden; clip-path: none; margin-block: calc(-1 * var(--dock-overhang)); padding-block: calc(var(--dock-overhang) + 6px) !important; background: transparent; border: 0; }
+.ticker::before { content: ''; position: absolute; inset: var(--dock-overhang) 0; background: #0b1020; border-block: 1px solid rgba(255,255,255,.1); pointer-events: none; }
+.ticker .marquee-track { position: relative; }
+.ticker .marquee-track[data-running]:has(.software-tile[data-dock-active]) { animation-play-state: paused; }
+.software-tile[data-dock-active] { z-index: 2; }
+.software-tile[data-dock-active] .software-icon { transform: translateY(-2px) scale(1.55); border-color: #707eb2; background: #202841; box-shadow: 0 6px 16px #02061199, 0 0 13px #738eff65; }
+.software-tile[data-dock-active] .software-icon img { filter: none; }
+.software-tile[data-dock-active] .software-icon::after { opacity: 1; animation: dock-orbit-clockwise 1.65s linear infinite; }
+.hero-grid > .actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; align-self: start; }
+.hero-grid > .actions .btn { display: grid; place-items: center; min-width: 0; min-height: 44px; padding: 7px 9px !important; font-size: 13px !important; line-height: 1.2; text-align: center; }
+.contact-pills .contact-icon { display: inline-block; width: 16px; height: 16px; vertical-align: -.15em; }
+@media (min-width: 1001px) {
+  .hero-grid { grid-template-rows: auto 1fr; row-gap: 13px !important; }
+  .hero-grid > .actions { grid-template-columns: repeat(2, var(--hero-badge-width, 155px)); }
+}
+@media (max-width: 1000px) {
+  .hero-grid > .skills-card { width: 100% !important; max-width: none !important; margin-inline: 0 !important; }
+  .hero-grid > .actions { width: 100%; }
+}
+@media (max-width: 620px) {
+  .skills-content > .eyebrow { font-family: system-ui, sans-serif; font-weight: 950 !important; }
+  .skills-content .skills-title, .skills-content .skills-cert-title { font-weight: 900 !important; }
+  main { --mobile-section-spacing: 36px; }
+  #projects, #experience { padding-bottom: 0; }
+  #experience, #contact { padding-top: var(--mobile-section-spacing); }
+  #experience .section-title { margin-bottom: 26px; }
+  #experience .exp-item:not(:last-child) { margin-bottom: 21px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .software-tile[data-dock-active] .software-icon { transform: none; }
+  .software-tile[data-dock-active] .software-icon::after { animation: none; }
+}
+</style>
+<style id="portfolio-soft-highlights">
+main > #top.hero { padding-top: 27.5px !important; }
+body > header :is(.home-link, .language-toggle) { -webkit-tap-highlight-color: transparent; }
+body > header :is(.home-link, .language-toggle):is(:hover, :active, :focus-visible) { background: transparent; outline: none; }
+body > header .home-link > span, body > header .language-icon { transition: filter .22s ease; }
+body > header .home-link:is(:hover, :active, [data-nav-glow]) > span,
+body > header .language-toggle:is(:hover, :active, [data-nav-glow]) .language-icon { filter: drop-shadow(0 0 5px #67e8f988); }
+body > header .home-link:focus-visible > span,
+body > header .language-toggle:focus-visible .language-icon { filter: drop-shadow(0 0 4px #8bdfff) drop-shadow(0 0 7px #67e8f9aa); }
+.hero-grid .skills-card::before { border-radius: inherit; }
+.skills-content .skill-pill { -webkit-tap-highlight-color: transparent; }
+@media (max-width: 1000px) {
+  main > #top.hero { padding-top: 28px !important; }
+  .skills-content :is(.skills-grid, .certifications-grid) { row-gap: 13px; }
+  .skills-content .skill-pill:hover { transform: translateY(-2px) scale(1.025); }
+}
+@media (hover: none) {
+  .hero-grid .skills-card:hover {
+    transform: none; border-color: rgba(255,255,255,.1);
+    background: linear-gradient(135deg, rgba(34,211,238,.25), rgba(139,92,246,.35), rgba(244,114,182,.55));
+    box-shadow: 0 0 70px rgba(168,85,247,.16);
+  }
+  .hero-grid .skills-card:hover::before, .hero-grid .skills-card:hover::after { opacity: 0; }
+  .skills-content .skill-pill:hover:not([data-skill-glow]) { transform: none; border-color: rgba(255,255,255,.12); background: rgba(255,255,255,.07); box-shadow: none; }
+  .skills-content .skill-pill[data-skill-glow] { transform: translateY(-2px) scale(1.025); border-color: #22d3ee80; background: #22d3ee1f; box-shadow: 0 5px 12px #22d3ee24; }
+  body > header .home-link:hover:not([data-nav-glow]):not(:active):not(:focus-visible) > span,
+  body > header .language-toggle:hover:not([data-nav-glow]):not(:active):not(:focus-visible) .language-icon { filter: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .skills-content .skill-pill:is(:hover, [data-skill-glow]) { transform: none; }
+  body > header .home-link > span, body > header .language-icon { transition: none; }
+}
+@media print { main > #top.hero { padding-top: 0 !important; } }
 </style>
 </head>
 <body class="">
@@ -2381,8 +2451,8 @@ html[lang="en"] .skills-content .skills-grid .skill-pill:nth-child(n+7) {
         </div>
       </div>
       <div class="actions">
-        <a href="#projects"><button class="btn btn-primary">查看作品</button></a>
-        <a href="#contact"><button class="btn btn-outline">聯絡我</button></a>
+        <a href="#projects" class="btn btn-primary">查看作品</a>
+        <a href="#contact" class="btn btn-outline">聯絡我</a>
       </div>
     </div>
   </section>
@@ -2504,7 +2574,7 @@ html[lang="en"] .skills-content .skills-grid .skill-pill:nth-child(n+7) {
       <h2 class="aurora-text">歡迎與我聯繫</h2>
       <p>如果你對我的作品或設計經驗有興趣，歡迎透過 Email 或電話聯絡我</p>
       <div class="contact-pills">
-        <span class="gcard">✉ yoyo0820oo@gmail.com</span>
+        <span class="gcard"><svg class="contact-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="m4 7 8 6 8-6"/></svg> yoyo0820oo@gmail.com</span>
         <span class="gcard"><svg class="contact-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.18 2 18 18 0 0 1-7.85-2.79 18 18 0 0 1-5.54-5.54 18 18 0 0 1-2.79-7.9A2 2 0 0 1 5.63 3.5h3a2 2 0 0 1 1.98 1.72l.47 3.04a2 2 0 0 1-.57 2.05l-1.3 1.25a14 14 0 0 0 4.99 4.99l1.25-1.3a2 2 0 0 1 2.05-.57l3.04.47A2 2 0 0 1 22 16.9Z"></path></svg> 0909-287-117</span>
       </div>
     </div>
@@ -2906,6 +2976,7 @@ const portfolio = (() => {
     while (track.children.length > copies) track.lastElementChild.remove();
     while (track.children.length < copies) {
       const duplicate = segment.cloneNode(true);
+      duplicate.querySelector('[data-dock-active]')?.removeAttribute('data-dock-active');
       duplicate.setAttribute('aria-hidden', 'true');
       track.append(duplicate);
     }
@@ -2926,4 +2997,47 @@ portfolioLanguage.connect(portfolio.render);
 </script>
 
 
+<script>
+(() => {
+  const dock = document.querySelector('.ticker');
+  const badge = document.querySelector('.hero-identity .badge');
+  const grid = document.querySelector('.hero-grid');
+  let selection = null;
+  let highlighted = null;
+  let timeout;
+  dock.querySelectorAll('[data-dock-active]').forEach((tile) => tile.removeAttribute('data-dock-active'));
+  document.addEventListener('click', (event) => {
+    if (!(event.target instanceof Element)) return;
+    const isTouch = event.pointerType === 'touch' || event.pointerType === 'pen';
+    if (selection || isTouch) {
+      const tile = event.target.closest('.ticker .software-tile');
+      if (selection !== tile) {
+        selection?.removeAttribute('data-dock-active');
+        selection = tile;
+        selection?.setAttribute('data-dock-active', '');
+      }
+    }
+    if (!isTouch) return;
+    const skill = event.target.closest('.skills-content .skill-pill');
+    const nav = event.target.closest('header .home-link, header .language-toggle');
+    if (highlighted) highlighted.element.removeAttribute(highlighted.attribute);
+    clearTimeout(timeout);
+    const element = skill || nav;
+    if (!element) return;
+    const attribute = skill ? 'data-skill-glow' : 'data-nav-glow';
+    element.setAttribute(attribute, '');
+    highlighted = { element, attribute };
+    timeout = setTimeout(() => {
+      element.removeAttribute(attribute);
+      highlighted = null;
+    }, 480);
+  });
+  function fitActions() {
+    const width = badge.getBoundingClientRect().width;
+    if (width) grid.style.setProperty('--hero-badge-width', width + 'px');
+  }
+  new ResizeObserver(fitActions).observe(badge);
+  fitActions();
+})();
+</script>
 </body></html>
